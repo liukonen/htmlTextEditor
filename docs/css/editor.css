@@ -118,7 +118,9 @@ html, body {
   justify-content: space-between;
   padding: 0 12px;
   gap: 10px;
-  user-select: none;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
   z-index: 40;
   position: relative;
 }
@@ -591,7 +593,9 @@ html, body {
   font-size: 13px;
   line-height: 1.62;
   color: var(--text-tertiary);
-  user-select: none;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
   overflow: hidden;
 }
 
@@ -620,7 +624,9 @@ html, body {
   font-size: 13.5px;
   line-height: 1.62;
   padding: 16px 20px;
-  tab-size: 2;
+  -moz-tab-size: 2;
+    -o-tab-size: 2;
+       tab-size: 2;
   white-space: pre;
   overflow: auto;
   caret-color: var(--accent);
@@ -629,6 +635,10 @@ html, body {
 .editor-textarea.word-wrap {
   white-space: pre-wrap;
   word-break: break-word;
+}
+
+.editor-textarea::-moz-placeholder {
+  color: var(--text-tertiary);
 }
 
 .editor-textarea::placeholder {
@@ -907,7 +917,9 @@ html, body {
   justify-content: space-between;
   font-size: 11.5px;
   color: var(--text-secondary);
-  user-select: none;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
   gap: 10px;
 }
 
@@ -1130,6 +1142,4 @@ html, body {
     padding: 0 7px;
     font-size: 11.5px;
   }
-}
-
-/*# sourceMappingURL=editor.css.map */
+}/*# sourceMappingURL=editor.css.map */
