@@ -26,22 +26,25 @@ This utility consolidates various standalone micro-applications—previously sil
 
 ## Quick Start
 
-1.  **Clone Repository:**
-    ```bash
-    git clone [repository-url]
-    cd html-text-editor
-    ```
-2.  **Serve Locally:** Since this is a client-side PWA, use a local server:
-    ```bash
-    npx http-server
-    ```
-3.  Access the application via the provided local URL.
+1. Install dependencies with the checked-in pnpm lockfile:
+   ```bash
+   pnpm install --frozen-lockfile
+   ```
+2. Build the JavaScript and SCSS outputs:
+   ```bash
+   pnpm run build
+   ```
+3. Serve the `docs/` directory locally (the app uses a manifest and service worker, so use a web server rather than opening the HTML file directly):
+   ```bash
+   npx http-server ./docs
+   ```
+4. Open the local URL printed by the server.
 
 ## ✨ Features Overview
 
 *   **Universal Text Editor:** Primary workspace for raw text input.
 *   **Data Formatting Tools:** Specialized handlers for formatting data structures (e.g., CSV, JSON preparation).
-*   **Encryption/Encoding:** Built-in tools for Base64 encoding/decoding, and basic character set conversion.
+*   **Encoding:** Built-in tools for Base64 and URL encoding/decoding.
 *   **Utility Modules:** Includes dedicated functions for:
     *   Trimming Whitespace
     *   Case Conversion (CamelCase, Snake_Case, PascalCase)
@@ -51,7 +54,7 @@ This utility consolidates various standalone micro-applications—previously sil
 ## 🚀 Getting Started
 
 ### Prerequisites
-*   Node.js and npm (Node Package Manager) installed on your local machine.
+*   Node.js and pnpm installed on your local machine.
 
 ### Installation
 1.  **Clone the Repository:**
@@ -61,20 +64,38 @@ This utility consolidates various standalone micro-applications—previously sil
     ```
 2.  **Install Dependencies:**
     ```bash
-    npm install
+    pnpm install --frozen-lockfile
     ```
 
 ### Running the Application
 Due to the nature of modern web applications, a local server is required to serve the files correctly.
 
 ```bash
-npm run serve
-# OR (if the script is not set up)
-npx http-server .
+pnpm run build
+npx http-server ./docs
 ```
 
 
-The application will be accessible in your browser at http://localhost:8080 (or the port specified by the server).
+The application will be accessible at the local URL printed by the server.
+
+### Build and stylesheet workflow
+
+- Edit maintained styles in `docs/css/editor.scss`.
+- Run `pnpm run build-css` to compile SCSS once, or `pnpm run watch-css` to recompile as you edit.
+- Run `pnpm run build-editor-app` to compile the redesigned page's JavaScript by itself.
+- Run `pnpm run build` before publishing. It builds the redesigned app script, original-page scripts, service worker, and `docs/css/editor.css`.
+- Run `pnpm test` for JavaScript syntax checks.
+- Large-file prompts currently use conservative code thresholds (10 MiB for opening a file, 5 MiB for memory-heavy actions, and 2 MiB for detailed metrics/search counts). These are protective prompts and UI limits, not a tested maximum file-size guarantee.
+
+### Large documents
+
+The editor uses a native `<textarea>`, which keeps the complete document available to the browser and does not virtualize its text. The app now avoids repeated per-keystroke draft snapshots, delays autosave longer for large drafts, skips expensive counts/search counts above the configured size, and prompts before memory-heavy actions. These changes reduce avoidable overhead but do not make arbitrarily large documents safe. Editing very large files smoothly would require a chunked/virtualized editor model and separate validation of selection, undo, search, and file saving.
+
+### Saving and cache
+
+- Use the single **Save As** action to choose a filename and format. Supported browsers open their native file picker; browsers without that API use the built-in filename/type dialog and download fallback.
+- Use **Cache → Save Current** to add a cache entry. Each cached entry has a load control and a per-entry **Remove** button. Entries from the older IndexedDB and compressed localStorage cache formats remain readable.
+- Word wrap is available from the toolbar and Edit menu. On large documents, enabling it warns that browser layout may take longer.
 
 ### ⚙️ Usage Guide
 

@@ -1,7 +1,7 @@
 {
-	"name": "html Text editor",
+	"name": "HTML Text Editor",
 	"short_name": "TEdit",
-	"start_url": "index.html",
+	"start_url": "./index.html",
 	"scope": "./",
 	"icons": [
 		{

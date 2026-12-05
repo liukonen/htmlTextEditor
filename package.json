@@ -1,23 +1,25 @@
 {
   "name": "html-text-editor",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "packageManager": "pnpm@11.5.1",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --check ./docs/js/src/EditorApp.js && node --check ./docs/js/src/TextApp.js && node --check ./docs/js/src/legacy.js && node --check ./docs/js/src/serviceWorker.js",
     "build-app": "terser ./docs/js/src/TextApp.js -c -m -o ./docs/js/app.min.js --config-file terser.config.json",
+    "build-editor-app": "terser ./docs/js/src/EditorApp.js -c -m -o ./docs/js/editor-app.min.js --config-file terser.config.json",
     "build-beta": "terser ./docs/js/src/Beta.js -c -m -o ./docs/js/beta.min.js --config-file terser.config.json",
     "build-vk": "terser ./docs/js/src/vkbeautify.js -c -m -o ./docs/js/vkbeautify.min.js --config-file terser.config.json",
-    "build-vk2": "terser ./node_modules/vkbeautify/index.js -c -m -o ./docs/js/vkbeautify2.min.js --config-file terser.config.json",
     "build-worker": "terser ./docs/js/src/serviceWorker.js -c -m -o ./docs/serviceWorker.min.js --config-file terser.config.json",
     "build-legacy": "terser ./docs/js/src/legacy.js -c -m -o ./docs/js/legacy.min.js --config-file terser.config.json",
-    "build": "npm run build-app && npm run build-vk && npm run build-worker",
-    "build-all": "npm run build-app && npm run build-vk && npm run build-worker && npm run build-legacy && npm run build-beta"
+    "build-css": "sass ./docs/css/editor.scss ./docs/css/editor.css --style=expanded",
+    "watch-css": "sass --watch ./docs/css/editor.scss:./docs/css/editor.css --style=expanded",
+    "build": "pnpm run build-app && pnpm run build-editor-app && pnpm run build-vk && pnpm run build-worker && pnpm run build-legacy && pnpm run build-css",
+    "build-all": "pnpm run build && pnpm run build-beta"
   },
   "keywords": [],
   "author": "",
   "license": "MIT",
   "devDependencies": {
+    "sass": "^1.99.0",
     "terser": "^5.31.6",
     "vkbeautify": "0.99.3"
   }

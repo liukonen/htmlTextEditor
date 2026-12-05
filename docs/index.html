@@ -1,188 +1,451 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-bs-theme="light">
-
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Developer Text Editor in a browser" />
-  <meta name="theme-color" content="#000" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f5f7" id="metaThemeColor" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>HTML Text Editor</title>
+  <link href="https://fonts.cdnfonts.com/css/cascadia-code" rel="stylesheet" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="./favicon.ico" />
   <link rel="apple-touch-icon" href="./img/apple-touch-icon.png" />
   <link rel="stylesheet" href="./css/editor.css" />
-
 </head>
-
 <body>
+  <div class="desktop-stage">
+    <main class="app-shell" id="appShell" role="application" aria-label="HTML Text Editor">
 
-  <!-- TOP MENU -->
-  <header class="topbar">
+      <!-- =====================================================================
+           Editor Toolbar
+           ===================================================================== -->
+      <header class="titlebar">
+        <!-- Document title -->
+        <div class="titlebar-left">
+          <div class="doc-badge">
+            <span class="doc-origin-icon" id="docOriginIcon" data-origin="untitled" data-slot="" aria-hidden="true">
+              <svg class="doc-origin-file" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="8" y1="13" x2="16" y2="13"/>
+              <line x1="8" y1="17" x2="13" y2="17"/>
+              </svg>
+              <svg class="doc-origin-cache" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
+              </svg>
+              <span class="doc-origin-slot"></span>
+            </span>
+            <span id="docTitle">Untitled.txt</span>
+            <span class="doc-subtitle">— HTML Text Editor</span>
+          </div>
+        </div>
 
-    <div class="brand">HTML Text Editor</div>
+        <!-- Menus and quick actions -->
+        <div class="titlebar-center">
+          <nav class="menu-pill-group" aria-label="Editor Menus">
+            <!-- File Menu -->
+            <div class="dropdown-wrapper">
+              <button class="menu-trigger" data-menu="menuFile" aria-expanded="false">
+                File <svg class="chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3"/></svg>
+              </button>
+              <div class="mac-menu" id="menuFile" role="menu">
+                <button class="mac-menu-item" data-action="newDoc"><span>New Empty Buffer</span><span class="shortcut">Ctrl+N</span></button>
+                <button class="mac-menu-item" data-action="openFile"><span>Open Local File…</span><span class="shortcut">Ctrl+O</span></button>
+                <div class="mac-menu-divider"></div>
+                <button class="mac-menu-item" data-action="saveAs"><span>Save As…</span><span class="shortcut">Ctrl+S</span></button>
+              </div>
+            </div>
 
-    <nav class="menu">
+            <!-- Edit Menu -->
+            <div class="dropdown-wrapper">
+              <button class="menu-trigger" data-menu="menuEdit" aria-expanded="false">
+                Edit <svg class="chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3"/></svg>
+              </button>
+              <div class="mac-menu" id="menuEdit" role="menu">
+                <button class="mac-menu-item" data-action="undo"><span>Undo</span><span class="shortcut">Ctrl+Z</span></button>
+                <button class="mac-menu-item" data-action="redo"><span>Redo</span><span class="shortcut">Ctrl+Shift+Z</span></button>
+                <div class="mac-menu-divider"></div>
+                <button class="mac-menu-item" data-action="copyAll"><span>Copy All to Clipboard</span><span class="shortcut">Ctrl+Alt+C</span></button>
+                <button class="mac-menu-item" data-action="selectAll"><span>Select All</span><span class="shortcut">Ctrl+A</span></button>
+                <button class="mac-menu-item" data-action="toggleWrap" aria-pressed="false"><span>Toggle Soft Word Wrap</span><span class="shortcut">Ctrl+Alt+Z</span></button>
+                <div class="mac-menu-divider"></div>
+                <button class="mac-menu-item" data-action="clearAll"><span>Clear Buffer</span><span class="shortcut">Ctrl+Shift+Backspace</span></button>
+              </div>
+            </div>
 
-      <div class="dropdown">
-        <button class="dropbtn">File ▾</button>
-        <div class="dropdown-content">
-          <button onclick="openDialog()">Open</button>
-          <button onclick="downloadFile('txt')">Save</button>
-          <button onclick="clearScreen()">Clear</button>
+            <!-- Format & Encode Menu -->
+            <div class="dropdown-wrapper">
+              <button class="menu-trigger" data-menu="menuFormat" aria-expanded="false">
+                Format <svg class="chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3"/></svg>
+              </button>
+              <div class="mac-menu" id="menuFormat" role="menu">
+                <div class="mac-menu-header">Pretty Print & Minify</div>
+                <button class="mac-menu-item" data-action="formatJson"><span>Format JSON</span><span class="shortcut">Ctrl+Alt+J</span></button>
+                <button class="mac-menu-item" data-action="minifyJson"><span>Minify JSON</span></button>
+                <button class="mac-menu-item" data-action="formatXml"><span>Format XML / HTML</span><span class="shortcut">Ctrl+Alt+X</span></button>
+                <button class="mac-menu-item" data-action="stripXmlNs"><span>Strip XML Namespaces</span></button>
+                <button class="mac-menu-item" data-action="formatSql"><span>Format SQL Query</span><span class="shortcut">Ctrl+Alt+Q</span></button>
+                <button class="mac-menu-item" data-action="formatCss"><span>Format CSS</span></button>
+                <button class="mac-menu-item" data-action="minifyXml"><span>Minify XML</span></button>
+                <button class="mac-menu-item" data-action="minifySql"><span>Minify SQL</span></button>
+                <button class="mac-menu-item" data-action="minifyCss"><span>Minify CSS</span></button>
+                <div class="mac-menu-divider"></div>
+                <div class="mac-menu-header">Encode / Decode</div>
+                <button class="mac-menu-item" data-action="b64Encode"><span>Base64 Encode</span></button>
+                <button class="mac-menu-item" data-action="b64Decode"><span>Base64 Decode</span></button>
+                <button class="mac-menu-item" data-action="urlEncode"><span>URL Encode</span></button>
+                <button class="mac-menu-item" data-action="urlDecode"><span>URL Decode</span></button>
+              </div>
+            </div>
+
+            <!-- Transform & Lists Menu -->
+            <div class="dropdown-wrapper">
+              <button class="menu-trigger" data-menu="menuTransform" aria-expanded="false">
+                Transform <svg class="chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3"/></svg>
+              </button>
+              <div class="mac-menu" id="menuTransform" role="menu">
+                <div class="mac-menu-header">Case & Whitespace</div>
+                <button class="mac-menu-item" data-action="toUpper"><span>UPPERCASE</span></button>
+                <button class="mac-menu-item" data-action="toLower"><span>lowercase</span></button>
+                <button class="mac-menu-item" data-action="toTitle"><span>Title Case</span></button>
+                <button class="mac-menu-item" data-action="trimLines"><span>Trim Line Whitespace</span></button>
+                <button class="mac-menu-item" data-action="trimStartLines"><span>Trim Start of Lines</span></button>
+                <button class="mac-menu-item" data-action="trimEndLines"><span>Trim End of Lines</span></button>
+                <button class="mac-menu-item" data-action="removeEmptyLines"><span>Remove Empty Lines</span></button>
+                <button class="mac-menu-item" data-action="singleLine"><span>Collapse to Single Line</span></button>
+                <button class="mac-menu-item" data-action="dupicateLines"><span>Duplicate Lines</span></button>
+                <div class="mac-menu-divider"></div>
+                <div class="mac-menu-header">Lists & Sets</div>
+                <button class="mac-menu-item" data-action="distinctLines"><span>Distinct / Unique Lines</span></button>
+                <button class="mac-menu-item" data-action="sortAsc"><span>Sort Lines A → Z</span></button>
+                <button class="mac-menu-item" data-action="sortDesc"><span>Sort Lines Z → A</span></button>
+                <button class="mac-menu-item" data-action="reverseLines"><span>Reverse Line Order</span></button>
+                <button class="mac-menu-item" data-action="distinctItemsFromLists"><span>Distinct Items from 2 Lists</span></button>
+                <button class="mac-menu-item" data-action="getMatchingItemsFromLists"><span>Matching Items from 2 Lists</span></button>
+              </div>
+            </div>
+          </nav>
+
+          <!-- Quick Toolbar Actions -->
+          <button class="mac-btn icon-only hide-mobile" id="btnQuickCopy" title="Copy All to Clipboard" aria-label="Copy all text to clipboard">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+          </button>
+
+          <button class="mac-btn" id="btnWordWrap" data-action="toggleWrap" title="Toggle word wrap" aria-label="Toggle word wrap" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10a3 3 0 0 1 0 6h-2m2-3-3 3 3 3"/><path d="M4 18h3"/></svg>
+            <span class="hide-mobile">Wrap</span>
+          </button>
+
+          <button class="mac-btn icon-only hide-mobile" id="btnSpeak" title="Speak Text (Text-to-Speech)" aria-label="Speak text aloud">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Right: Saved Documents, Appearance, Inspector, Info -->
+        <div class="titlebar-right">
+            <!-- Saved Documents Cache -->
+            <div class="dropdown-wrapper">
+            <button class="mac-btn" data-menu="menuCache" aria-expanded="false" title="Open saved documents" aria-label="Open saved documents">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+              </svg>
+              <span class="hide-mobile">Cache</span>
+            </button>
+            <div class="mac-menu align-right cache-menu" id="menuCache" role="menu" aria-label="Saved documents">
+              <div class="cache-menu-heading">
+                <span>Saved Documents</span>
+                <button class="cache-save-button" id="btnSaveToCache" type="button" aria-label="Save current document to cache">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                  <span>Save Current</span>
+                </button>
+              </div>
+              <div class="saved-cache-list" id="savedCacheList" role="list" aria-live="polite">
+                <p class="cache-empty-state">No cached documents yet.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Light / Dark Mode Segmented Toggle -->
+          <div class="theme-switch" role="group" aria-label="Appearance Mode">
+            <button class="theme-opt active" id="btnThemeLight" title="Light Mode" aria-label="Use light appearance">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+              <span class="hide-mobile">Light</span>
+            </button>
+            <button class="theme-opt" id="btnThemeDark" title="Dark Mode" aria-label="Use dark appearance">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              <span class="hide-mobile">Dark</span>
+            </button>
+          </div>
+
+          <!-- Toggle Inspector Sidebar -->
+          <button class="mac-btn active" id="btnToggleInspector" title="Toggle Inspector Sidebar (Ctrl+\)" aria-label="Toggle inspector sidebar" aria-pressed="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="15" y1="3" x2="15" y2="21"/>
+            </svg>
+            <span class="hide-mobile">Inspector</span>
+          </button>
+
+          <!-- About Button -->
+          <button class="mac-btn icon-only" id="btnAbout" title="About & Keyboard Shortcuts" aria-label="About and keyboard shortcuts">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- =====================================================================
+           Main Workspace: Synchronized Line-Number Canvas + Inspector Sidebar
+           ===================================================================== -->
+      <div class="workspace">
+        <section class="editor-pane" aria-label="Text Editor Canvas">
+          <div class="line-gutter" id="lineGutter" aria-hidden="true"><div>1</div></div>
+          <div class="textarea-wrap">
+            <textarea
+              id="editor"
+              class="editor-textarea"
+              spellcheck="false"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              placeholder="Start typing, paste structured text (JSON, XML, SQL, CSV), or drag & drop a file here..."
+            ></textarea>
+          </div>
+
+          <!-- Drag and drop file overlay -->
+          <div class="drop-overlay" id="dropOverlay">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <span>Drop file to open in editor</span>
+          </div>
+        </section>
+
+        <!-- Collapsible text utility inspector -->
+        <aside class="inspector-sidebar" id="inspectorSidebar" aria-label="Text Utilities Inspector">
+          <div class="inspector-header">
+            <span>Batch & Transform Inspector</span>
+            <span class="inspector-shortcut">Ctrl+\</span>
+          </div>
+
+          <!-- Section 1: Find & Replace -->
+          <div class="inspector-section" id="secFind">
+            <button class="section-toggle" type="button">
+              <span>Find &amp; Replace</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3"/></svg>
+            </button>
+            <div class="section-body">
+              <div class="field-row">
+                <div class="field-label-row">
+                  <span>Find</span>
+                  <span class="match-counter" id="matchCounter">0 matches</span>
+                </div>
+                <input type="text" class="mac-input" id="findInput" placeholder="Search text or regex..." />
+              </div>
+              <div class="field-row">
+                <div class="field-label-row"><span>Replace with</span></div>
+                <input type="text" class="mac-input" id="replaceInput" placeholder="Replacement (supports \n, \t)..." />
+              </div>
+              <div class="checkbox-row">
+                <label><input type="checkbox" id="chkCaseSensitive" /> Match Case</label>
+                <label><input type="checkbox" id="chkRegex" /> Regex</label>
+              </div>
+              <div class="btn-grid-2">
+                <button class="tool-btn" id="btnFindNext" type="button">Select Next</button>
+                <button class="tool-btn accent" id="btnReplaceAll" type="button">Replace All</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 2: Line Slice & Affix (Cut @ First/Last, Insert Start/End) -->
+          <div class="inspector-section" id="secSlice">
+            <button class="section-toggle" type="button">
+              <span>Line Slice &amp; Affix</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3"/></svg>
+            </button>
+            <div class="section-body">
+              <div class="field-row">
+                <div class="field-label-row"><span>Cut at Delimiter (Per Line)</span></div>
+                <input type="text" class="mac-input" id="delimiterInput" placeholder="e.g. : or , or |" value=":" />
+              </div>
+              <div class="btn-grid-2">
+                <button class="tool-btn" data-cut="firstL" title="Keep left of first delimiter">Cut @ First (L)</button>
+                <button class="tool-btn" data-cut="firstR" title="Keep right of first delimiter">Cut @ First (R)</button>
+                <button class="tool-btn" data-cut="lastL" title="Keep left of last delimiter">Cut @ Last (L)</button>
+                <button class="tool-btn" data-cut="lastR" title="Keep right of last delimiter">Cut @ Last (R)</button>
+              </div>
+
+              <div class="field-row field-row-spaced">
+                <div class="field-label-row"><span>Prefix / Suffix Text</span></div>
+                <input type="text" class="mac-input" id="affixInput" placeholder="Text to insert on every line..." />
+              </div>
+              <div class="btn-grid-2">
+                <button class="tool-btn" id="btnInsertStart" type="button">Insert Start</button>
+                <button class="tool-btn" id="btnInsertEnd" type="button">Insert End</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 3: List & Set Operations -->
+          <div class="inspector-section" id="secLists">
+            <button class="section-toggle" type="button">
+              <span>List &amp; Set Operations</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3"/></svg>
+            </button>
+            <div class="section-body">
+              <div class="btn-grid-2">
+                <button class="tool-btn" data-action="distinctLines">Distinct Lines</button>
+                <button class="tool-btn" data-action="duplicatesOnly">Duplicates Only</button>
+                <button class="tool-btn" data-action="sortAsc">Sort A → Z</button>
+                <button class="tool-btn" data-action="sortDesc">Sort Z → A</button>
+              </div>
+              <div class="btn-grid-2 tool-grid-spaced">
+                <button class="tool-btn" data-action="distinctItemsFromLists">Distinct Items (2 Lists)</button>
+                <button class="tool-btn" data-action="getMatchingItemsFromLists">Matching Items (2 Lists)</button>
+              </div>
+              <div class="field-row tool-grid-spaced">
+                <div class="field-label-row"><span>Parse Delimited List → Lines</span></div>
+                <div class="list-tools-row">
+                  <input type="text" class="mac-input list-separator" id="listSepInput" value="," title="List separator" />
+                  <button class="tool-btn" id="btnParseList" data-action="parseList" type="button">Split to Lines</button>
+                  <button class="tool-btn" id="btnJoinList" data-action="joinList" type="button">Join Lines</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 4: Format, Encode & Clean -->
+          <div class="inspector-section" id="secFormat">
+            <button class="section-toggle" type="button">
+              <span>Format, Encode &amp; Clean</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3"/></svg>
+            </button>
+            <div class="section-body">
+              <div class="btn-grid-2">
+                <button class="tool-btn" data-action="formatJson">Format JSON</button>
+                <button class="tool-btn" data-action="minifyJson">Minify JSON</button>
+                <button class="tool-btn" data-action="formatXml">Format XML</button>
+                <button class="tool-btn" data-action="stripXmlNs" title="Remove XML namespace declarations and prefixes">Strip XML NS</button>
+                <button class="tool-btn" data-action="formatSql">Format SQL</button>
+                <button class="tool-btn" data-action="formatCss">Format CSS</button>
+                <button class="tool-btn" data-action="minifyXml">Minify XML</button>
+                <button class="tool-btn" data-action="minifySql">Minify SQL</button>
+                <button class="tool-btn" data-action="minifyCss">Minify CSS</button>
+                <button class="tool-btn" data-action="singleLine">Single Line</button>
+              </div>
+              <div class="btn-grid-2 tool-grid-spaced">
+                <button class="tool-btn" data-action="b64Encode" title="Encode text as Base64">Base64 Enc</button>
+                <button class="tool-btn" data-action="b64Decode" title="Decode Base64 text">Base64 Dec</button>
+                <button class="tool-btn" data-action="urlEncode" title="Percent-encode the text for use in a URL">URL Encode</button>
+                <button class="tool-btn" data-action="urlDecode" title="Decode URL percent-encoding">URL Decode</button>
+              </div>
+              <div class="btn-grid-3 tool-grid-spaced">
+                <button class="tool-btn" data-action="toUpper" title="Convert all text to uppercase">UPPER</button>
+                <button class="tool-btn" data-action="toLower" title="Convert all text to lowercase">lower</button>
+                <button class="tool-btn" data-action="trimLines" title="Trim leading and trailing whitespace on every line">Trim</button>
+              </div>
+              <div class="btn-grid-3 tool-grid-spaced">
+                <button class="tool-btn" data-action="trimStartLines">Trim Start</button>
+                <button class="tool-btn" data-action="trimEndLines">Trim End</button>
+                <button class="tool-btn" data-action="dupicateLines" title="Duplicate the contents of every line">Duplicate</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- =====================================================================
+           Bottom Status Bar
+           ===================================================================== -->
+      <footer class="statusbar">
+        <div class="status-left">
+          <span class="stat-pill">Lines: <strong id="statLines">1</strong></span>
+          <span class="stat-pill">Words: <strong id="statWords">0</strong></span>
+          <span class="stat-pill">Chars: <strong id="statChars">0</strong></span>
+          <span class="stat-pill selection-stat hide-mobile" id="statSelWrap">Sel: <strong id="statSel">0</strong></span>
+          <span class="draft-save-state" id="draftSaveState" role="status" aria-live="polite">Loading draft…</span>
+          <span class="status-toast" id="statusToast">Ready</span>
+        </div>
+
+        <div class="status-right">
+          <div class="export-group">
+            <button class="status-mini-btn" data-action="copyAll" title="Copy all text to clipboard" aria-label="Copy all text to clipboard">Copy</button>
+            <button class="status-mini-btn" data-action="saveAs" title="Save with a file name and format" aria-label="Save as">Save As</button>
+          </div>
+          <span class="encoding-label hide-mobile">UTF-8 · LF</span>
+          <a class="status-mini-btn" href="./original.html" title="Open the original version">Original</a>
+        </div>
+      </footer>
+
+      <!-- Hidden File Input for Open Dialog -->
+      <input type="file" id="hiddenFileInput" accept=".txt,.json,.xml,.html,.sql,.csv,.md,.log,.js,.css,*/*" hidden />
+
+      <!-- Fallback save dialog used when the browser lacks a native save picker. -->
+      <div class="modal-backdrop" id="saveAsModal" role="dialog" aria-modal="true" aria-labelledby="saveAsTitle">
+        <div class="mac-sheet save-as-sheet">
+          <h2 class="about-title" id="saveAsTitle">Save As</h2>
+          <label class="save-field-label" for="saveFileName">File name</label>
+          <input class="mac-input" id="saveFileName" type="text" autocomplete="off" />
+          <label class="save-field-label" for="saveFileType">File type</label>
+          <select class="mac-input" id="saveFileType">
+            <option value="txt">Plain text (.txt)</option>
+            <option value="json">JSON (.json)</option>
+            <option value="xml">XML (.xml)</option>
+            <option value="html">HTML (.html)</option>
+            <option value="csv">CSV (.csv)</option>
+            <option value="css">CSS (.css)</option>
+            <option value="sql">SQL (.sql)</option>
+            <option value="md">Markdown (.md)</option>
+            <option value="js">JavaScript (.js)</option>
+          </select>
+          <div class="save-dialog-actions">
+            <button class="tool-btn" id="btnCancelSaveAs" type="button">Cancel</button>
+            <button class="tool-btn accent" id="btnConfirmSaveAs" type="button">Save</button>
+          </div>
         </div>
       </div>
 
-      <div class="dropdown">
-        <button class="dropbtn">Edit ▾</button>
-        <div class="dropdown-content">
-          <button onclick="singleLine()">Single Line</button>
-          <button onclick="trimText('trim')">Trim All</button>
-          <button onclick="trimText('trimStart')">Trim Start</button>
-          <button onclick="trimText('trimEnd')">Trim End</button>
-
+      <!-- =====================================================================
+           About & Shortcuts Dialog
+           ===================================================================== -->
+      <div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+        <div class="mac-sheet">
+          <div class="app-icon-tile">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="8" y1="13" x2="16" y2="13"/>
+              <line x1="8" y1="17" x2="13" y2="17"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="about-title" id="aboutTitle">HTML Text Editor</h2>
+            <p class="about-description">
+              A browser-based text utility · created by Luke Liukonen.<br/>
+              100% client-side text transformation, formatting, encoding &amp; local caching.
+            </p>
+          </div>
+          <div class="shortcut-table">
+            <div class="shortcut-row"><span>Open Local File</span><span class="kbd">Ctrl+O</span></div>
+            <div class="shortcut-row"><span>Save As</span><span class="kbd">Ctrl+S</span></div>
+            <div class="shortcut-row"><span>Format JSON</span><span class="kbd">Ctrl+Alt+J</span></div>
+            <div class="shortcut-row"><span>Format XML</span><span class="kbd">Ctrl+Alt+X</span></div>
+            <div class="shortcut-row"><span>Toggle Inspector Sidebar</span><span class="kbd">Ctrl+\</span></div>
+          </div>
+          <button class="mac-btn primary about-close" id="btnCloseAbout">Done</button>
         </div>
       </div>
 
-      <div class="dropdown">
-        <button class="dropbtn">Tools ▾</button>
-        <div class="dropdown-content">
-          <button onclick="toUpper()">UPPER</button>
-          <button onclick="toLower()">lower</button>
-          <button onclick="distinctList()">Distinct</button>
-          <button onclick="sortList()">Sort</button>
-          <button onclick="dupicateLines()">Duplicate</button>
-          <button onclick="removeXMLNamespace()">Remove XML NS</button>
-        </div>
-      </div>
-
-      <div class="dropdown">
-        <button class="dropbtn">Encode ▾</button>
-        <div class="dropdown-content">
-          <button onclick="base64Encode()">Base64 Encode</button>
-          <button onclick="base64Decode()">Base64 Decode</button>
-          <button onclick="urlEncode()">URL Encode</button>
-          <button onclick="urlDecode()">URL Decode</button>
-        </div>
-      </div>
-
-      <div class="dropdown">
-        <button class="dropbtn">Format ▾</button>
-        <div class="dropdown-content">
-          <button onclick="beautify('json')">Format JSON</button>
-          <button onclick="beautify('xml')">Format XML</button>
-          <button onclick="beautify('sql')">Format SQL</button>
-
-          <button onclick="minify('json')">Min JSON</button>
-          <button onclick="minify('xml')">Min XML</button>
-          <button onclick="minify('sql')">Min SQL</button>
-        </div>
-      </div>
-
-      <div class="dropdown">
-        <button class="dropbtn">Lists ▾</button>
-        <div class="dropdown-content">
-          <button onclick="getDistintItemsFromLists()">Distinct Items</button>
-          <button onclick="getMatchingItemsFromLists()">Matching Items</button>
-          <button onclick="txtParse()">Parse List</button>
-        </div>
-      </div>
-
-      <div class="dropdown">
-        <button class="dropbtn">Help ▾</button>
-        <div class="dropdown-content">
-          <button onclick="speak()">Speak</button>
-          <button onclick="alert('HTML Text Editor by Luke Liukonen. MIT License.')">About</button>
-        </div>
-      </div>
-
-    </nav>
-
-    <button class="theme-btn" id="btnSwitch">🌙</button>
-
-  </header>
-
-  <!-- FILE INPUT -->
-  <input type="file" id="OpenFile" hidden />
-
-  <!-- MAIN LAYOUT -->
-  <main class="layout">
-
-    <!-- SIDEBAR -->
-    <aside class="sidebar" id="button-group">
-      <button  onclick="saveToCache()">Save To Cache</button>
-      <button  onclick="clearCache()">clear
-        Cache</button>
-
-
-      <div id="CacheList"></div>
-
-      <template>
-        <a class="button" onclick="" ondblclick="removeMe(event)">item1</a>
-      </template>
-
-
-    </aside>
-
-    <!-- CENTER -->
-    <section class="editor">
-
-      <textarea id="TextBox1"></textarea>
-
-      <!-- TOOL INPUT 1 -->
-      <div class="tool-block">
-        <input id="TextBox2" placeholder="Insert text (before / after)" />
-        <button onclick="FirstLeft()">Cut @ First (L)</button>
-        <button onclick="FirstRight()">Cut @ First (R)</button>
-        <button onclick="LastLeft()">Cut @ Last (L)</button>
-        <button onclick="LastRight()">Cut @ Last (R)</button>
-        <button onclick="insertStart()">Insert Start</button>
-        <button onclick="insertEnd()">Insert End</button>
-      </div>
-
-      <!-- TOOL INPUT 2 -->
-      <div class="tool-block">
-        <input id="TextBox3" placeholder="find|replace" />
-        <button onclick="txtReplace()">Replace</button>
-      </div>
-
-    </section>
-  </main>
-
-  <!-- BOTTOM BAR -->
-  <footer class="bottombar">
-
-    <div class="stats">
-      Rows: <span id="RowsCount">0</span>
-      Chars: <span id="CharCount">0</span>
-    </div>
-    <a class="button" href="./original.html">Original version</a>
-    <div class="bottom-actions">
-
-      <button onclick="copyToClipboard()">Copy</button>
-      <button onclick="downloadFile('txt')">TXT</button>
-      <button onclick="downloadFile('json')">JSON</button>
-      <button onclick="downloadFile('xml')">XML</button>
-
-    </div>
-
-  </footer>
-
-  <!-- MODAL -->
-  <div class="modal" id="aboutModal">
-    <div class="modal-box">
-      <h3>About</h3>
-      <p>HTML Text Editor Tool</p>
-      <p>Created by Luke Liukonen. MIT License</p>
-      <button onclick="closeAbout()">Close</button>
-    </div>
+    </main>
   </div>
 
-  <!-- SCRIPTS -->
-  <script src="./js/vkbeautify.min.js"></script>
-  <script src="./js/app.min.js"></script>
-
-  <!-- Helper for theme compatibility -->
-  <script src="./js/beta.min.js"></script>
+  <script src="./js/vkbeautify.min.js" defer></script>
+  <script src="./js/editor-app.min.js" defer></script>
 </body>
-
 </html>
