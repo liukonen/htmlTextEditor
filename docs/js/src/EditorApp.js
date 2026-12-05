@@ -1554,8 +1554,16 @@
   });
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./serviceWorker.min.js').catch((error) => {
-      console.warn('Service worker registration failed', error);
-    });
+    const appScope = new URL('./', window.location.href).href;
+    const controllerScript = navigator.serviceWorker.controller?.scriptURL;
+    navigator.serviceWorker.getRegistrations()
+      .then((registrations) => Promise.all(registrations
+        .filter((registration) => registration.scope === appScope || [
+          registration.active,
+          registration.waiting,
+          registration.installing
+        ].some((worker) => worker && worker.scriptURL === controllerScript))
+        .map((registration) => registration.unregister())))
+      .catch((error) => console.warn('Service worker cleanup failed', error));
   }
 })();
