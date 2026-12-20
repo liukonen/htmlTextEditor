@@ -1,7 +1,7 @@
 {
   "name": "html-text-editor",
   "version": "1.0.0",
-  "packageManager": "pnpm@12.28.0",
+  "packageManager": "pnpm@12.30.1",
   "scripts": {
     "test": "node --check ./docs/js/src/EditorApp.js && node --check ./docs/js/src/TextApp.js && node --check ./docs/js/src/legacy.js && node --check ./docs/js/src/serviceWorker.js",
     "build-app": "terser ./docs/js/src/TextApp.js -c -m -o ./docs/js/app.min.js --config-file terser.config.json",
