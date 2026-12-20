@@ -19,7 +19,7 @@
   "author": "",
   "license": "MIT",
   "devDependencies": {
-    "sass": "^1.99.0",
+    "sass": "^2.0.0",
     "terser": "^5.31.6",
     "vkbeautify": "0.99.3"
   }
