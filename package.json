@@ -11,6 +11,8 @@
     "build-worker": "terser ./docs/js/src/serviceWorker.js -c -m -o ./docs/serviceWorker.min.js --config-file terser.config.json",
     "build-legacy": "terser ./docs/js/src/legacy.js -c -m -o ./docs/js/legacy.min.js --config-file terser.config.json",
     "build-css": "sass ./docs/css/editor.scss ./docs/css/editor.css --style=expanded",
+    "compile-css": "sass ./docs/css/editor.scss ./docs/css/editor.css --style=expanded",
+    "fonts": "node ./scripts/fetch-fonts.mjs",
     "watch-css": "sass --watch ./docs/css/editor.scss:./docs/css/editor.css --style=expanded",
     "build": "pnpm run build-app && pnpm run build-editor-app && pnpm run build-vk && pnpm run build-worker && pnpm run build-legacy && pnpm run build-css",
     "build-all": "pnpm run build && pnpm run build-beta"

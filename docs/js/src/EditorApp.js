@@ -660,8 +660,8 @@
     } catch (_) {
       // Keep the selected theme for this session when storage is unavailable.
     }
-    btnThemeLight.classList.toggle('active', theme === 'light');
-    btnThemeDark.classList.toggle('active', theme === 'dark');
+    btnThemeLight.setAttribute('aria-pressed', String(theme === 'light'));
+    btnThemeDark.setAttribute('aria-pressed', String(theme === 'dark'));
     metaThemeColor.setAttribute('content', theme === 'dark' ? '#28282a' : '#f5f5f7');
   }
 
@@ -1365,7 +1365,6 @@
   // Toggle Inspector Sidebar
   function toggleInspector() {
     const collapsed = inspectorSidebar.classList.toggle('collapsed');
-    btnToggleInspector.classList.toggle('active', !collapsed);
     btnToggleInspector.setAttribute('aria-pressed', String(!collapsed));
   }
 
@@ -1383,7 +1382,7 @@
     if (isSpeaking) {
       window.speechSynthesis.cancel();
       isSpeaking = false;
-      btnSpeak.classList.remove('active');
+      btnSpeak.setAttribute('aria-pressed', 'false');
       notify('Stopped speaking');
       return;
     }
@@ -1396,10 +1395,10 @@
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.onend = () => {
       isSpeaking = false;
-      btnSpeak.classList.remove('active');
+      btnSpeak.setAttribute('aria-pressed', 'false');
     };
     isSpeaking = true;
-    btnSpeak.classList.add('active');
+    btnSpeak.setAttribute('aria-pressed', 'true');
     window.speechSynthesis.speak(utterance);
     notify('Reading buffer aloud…');
   });
