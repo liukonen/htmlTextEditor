@@ -26,13 +26,13 @@
         <div class="titlebar-left">
           <!-- VS Code Extension button -->
           <a class="mac-btn" id="btnVSCodeExt" href="https://liukonen.dev/LineWrangler/" target="_blank" rel="noopener noreferrer" title="LineWrangler VS Code Extension" aria-label="LineWrangler VS Code Extension">
-            <svg width="14" height="14"><use href="./img/vscode-extension.svg#vscode-extension"/></svg>
+            <svg width="14" height="14" aria-hidden="true"><use href="./img/vscode-extension.svg#vscode-extension"/></svg>
             VS Code Extension
           </a>
           <div class="doc-badge">
             <span class="doc-origin-icon" id="docOriginIcon" data-origin="untitled" data-slot="" aria-hidden="true">
-              <svg class="doc-origin-file" width="16" height="16"><use href="./img/document.svg#document"/></svg>
-              <svg class="doc-origin-cache" width="16" height="16"><use href="./img/doc-origin-cache.svg#doc-origin-cache"/></svg>
+              <svg class="doc-origin-file" width="16" height="16" aria-hidden="true"><use href="./img/document.svg#document"/></svg>
+              <svg class="doc-origin-cache" width="16" height="16" aria-hidden="true"><use href="./img/doc-origin-cache.svg#doc-origin-cache"/></svg>
               <span class="doc-origin-slot"></span>
             </span>
             <span id="docTitle">Untitled.txt</span>
@@ -46,7 +46,7 @@
             <!-- File Menu -->
             <div class="dropdown-wrapper">
               <button class="menu-trigger" data-menu="menuFile" aria-expanded="false">
-                File <svg class="chevron"><use href="./img/chevron.svg#chevron"/></svg>
+                File <svg class="chevron" aria-hidden="true"><use href="./img/chevron.svg#chevron"/></svg>
               </button>
               <div class="mac-menu" id="menuFile" role="menu">
                 <button class="mac-menu-item" data-action="newDoc"><span>New Empty Buffer</span><span class="shortcut">Ctrl+N</span></button>
@@ -59,7 +59,7 @@
             <!-- Edit Menu -->
             <div class="dropdown-wrapper">
               <button class="menu-trigger" data-menu="menuEdit" aria-expanded="false">
-                Edit <svg class="chevron"><use href="./img/chevron.svg#chevron"/></svg>
+                Edit <svg class="chevron" aria-hidden="true"><use href="./img/chevron.svg#chevron"/></svg>
               </button>
               <div class="mac-menu" id="menuEdit" role="menu">
                 <button class="mac-menu-item" data-action="undo"><span>Undo</span><span class="shortcut">Ctrl+Z</span></button>
@@ -76,7 +76,7 @@
             <!-- Format & Encode Menu -->
             <div class="dropdown-wrapper">
               <button class="menu-trigger" data-menu="menuFormat" aria-expanded="false">
-                Format <svg class="chevron"><use href="./img/chevron.svg#chevron"/></svg>
+                Format <svg class="chevron" aria-hidden="true"><use href="./img/chevron.svg#chevron"/></svg>
               </button>
               <div class="mac-menu" id="menuFormat" role="menu">
                 <div class="mac-menu-header">Pretty Print & Minify</div>
@@ -101,7 +101,7 @@
             <!-- Transform & Lists Menu -->
             <div class="dropdown-wrapper">
               <button class="menu-trigger" data-menu="menuTransform" aria-expanded="false">
-                Transform <svg class="chevron"><use href="./img/chevron.svg#chevron"/></svg>
+                Transform <svg class="chevron" aria-hidden="true"><use href="./img/chevron.svg#chevron"/></svg>
               </button>
               <div class="mac-menu" id="menuTransform" role="menu">
                 <div class="mac-menu-header">Case & Whitespace</div>
@@ -128,16 +128,16 @@
 
           <!-- Quick Toolbar Actions -->
           <button class="mac-btn" data-icon id="btnQuickCopy" title="Copy All to Clipboard" aria-label="Copy all text to clipboard">
-            <svg width="14" height="14"><use href="./img/copy.svg#copy"/></svg>
+            <svg width="14" height="14" aria-hidden="true"><use href="./img/copy.svg#copy"/></svg>
           </button>
 
           <button class="mac-btn" id="btnWordWrap" data-action="toggleWrap" title="Toggle word wrap" aria-label="Toggle word wrap" aria-pressed="false">
-            <svg width="14" height="14"><use href="./img/word-wrap.svg#word-wrap"/></svg>
+            <svg width="14" height="14" aria-hidden="true"><use href="./img/word-wrap.svg#word-wrap"/></svg>
             <span>Wrap</span>
           </button>
 
           <button class="mac-btn" data-icon id="btnSpeak" title="Speak Text (Text-to-Speech)" aria-label="Speak text aloud" aria-pressed="false">
-            <svg width="14" height="14"><use href="./img/speak.svg#speak"/></svg>
+            <svg width="14" height="14" aria-hidden="true"><use href="./img/speak.svg#speak"/></svg>
           </button>
         </div>
 
@@ -146,14 +146,14 @@
             <!-- Saved Documents Cache -->
             <div class="dropdown-wrapper">
             <button class="mac-btn" data-menu="menuCache" aria-expanded="false" title="Open saved documents" aria-label="Open saved documents">
-              <svg width="13" height="13"><use href="./img/cache.svg#cache"/></svg>
+              <svg width="13" height="13" aria-hidden="true"><use href="./img/cache.svg#cache"/></svg>
               <span>Cache</span>
             </button>
             <div class="mac-menu" id="menuCache" role="menu" aria-label="Saved documents">
               <div class="cache-menu-heading">
                 <span>Saved Documents</span>
                 <button class="cache-save-button" id="btnSaveToCache" type="button" aria-label="Save current document to cache">
-                  <svg width="13" height="13"><use href="./img/plus.svg#plus"/></svg>
+                  <svg width="13" height="13" aria-hidden="true"><use href="./img/plus.svg#plus"/></svg>
                   <span>Save Current</span>
                 </button>
               </div>
@@ -164,20 +164,20 @@
           </div>
 
           <!-- Light / Dark Mode Segmented Toggle -->
-          <div class="theme-switch" role="group" aria-label="Appearance Mode">
+          <div class="theme-switch" aria-label="Appearance Mode">
             <button class="theme-opt" id="btnThemeLight" title="Light Mode" aria-label="Use light appearance" aria-pressed="true">
-              <svg width="12" height="12"><use href="./img/sun.svg#sun"/></svg>
+              <svg width="12" height="12" aria-hidden="true"><use href="./img/sun.svg#sun"/></svg>
               <span>Light</span>
             </button>
             <button class="theme-opt" id="btnThemeDark" title="Dark Mode" aria-label="Use dark appearance" aria-pressed="false">
-              <svg width="12" height="12"><use href="./img/moon.svg#moon"/></svg>
+              <svg width="12" height="12" aria-hidden="true"><use href="./img/moon.svg#moon"/></svg>
               <span>Dark</span>
             </button>
           </div>
 
           <!-- Editor Font Segmented Toggle -->
           <span class="font-switch-label">Font:</span>
-          <div class="font-switch" role="group" aria-label="Editor Font">
+          <div class="font-switch" aria-label="Editor Font">
             <button class="font-opt" data-font="default" id="btnFontDefault" title="Default Font (Cascadia Mono)" aria-pressed="true">
               <span class="font-opt-label">Default</span>
             </button>
@@ -191,13 +191,13 @@
 
           <!-- Toggle Inspector Sidebar -->
           <button class="mac-btn" id="btnToggleInspector" title="Toggle Inspector Sidebar (Ctrl+\)" aria-label="Toggle inspector sidebar" aria-pressed="true">
-            <svg width="14" height="14"><use href="./img/inspector.svg#inspector"/></svg>
+            <svg width="14" height="14" aria-hidden="true"><use href="./img/inspector.svg#inspector"/></svg>
             <span>Inspector</span>
           </button>
 
           <!-- About Button -->
           <button class="mac-btn" data-icon id="btnAbout" title="About & Keyboard Shortcuts" aria-label="About and keyboard shortcuts">
-            <svg width="14" height="14"><use href="./img/info.svg#info"/></svg>
+            <svg width="14" height="14" aria-hidden="true"><use href="./img/info.svg#info"/></svg>
           </button>
         </div>
       </header>
@@ -222,7 +222,7 @@
 
           <!-- Drag and drop file overlay -->
           <div class="drop-overlay" id="dropOverlay">
-            <svg width="34" height="34"><use href="./img/upload.svg#upload"/></svg>
+            <svg width="34" height="34" aria-hidden="true"><use href="./img/upload.svg#upload"/></svg>
             <span>Drop file to open in editor</span>
           </div>
         </section>
@@ -238,7 +238,7 @@
           <div class="inspector-section" id="secFind">
             <button class="section-toggle" type="button">
               <span>Find &amp; Replace</span>
-              <svg width="12" height="12"><use href="./img/chevron.svg#chevron"/></svg>
+              <svg width="12" height="12" aria-hidden="true"><use href="./img/chevron.svg#chevron"/></svg>
             </button>
             <div class="section-body">
               <div class="field-row">
@@ -246,11 +246,11 @@
                   <span>Find</span>
                   <span class="match-counter" id="matchCounter">0 matches</span>
                 </div>
-                <input type="text" class="mac-input" id="findInput" placeholder="Search text or regex..." />
+                <input type="text" class="mac-input" id="findInput" placeholder="Search text or regex..." aria-label="Find" />
               </div>
               <div class="field-row">
                 <div class="field-label-row"><span>Replace with</span></div>
-                <input type="text" class="mac-input" id="replaceInput" placeholder="Replacement (supports \n, \t)..." />
+                <input type="text" class="mac-input" id="replaceInput" placeholder="Replacement (supports \n, \t)..." aria-label="Replace with" />
               </div>
               <div class="checkbox-row">
                 <label><input type="checkbox" id="chkCaseSensitive" /> Match Case</label>
@@ -267,12 +267,12 @@
           <div class="inspector-section" id="secSlice">
             <button class="section-toggle" type="button">
               <span>Line Slice &amp; Affix</span>
-              <svg width="12" height="12"><use href="./img/chevron.svg#chevron"/></svg>
+              <svg width="12" height="12" aria-hidden="true"><use href="./img/chevron.svg#chevron"/></svg>
             </button>
             <div class="section-body">
               <div class="field-row">
                 <div class="field-label-row"><span>Cut at Delimiter (Per Line)</span></div>
-                <input type="text" class="mac-input" id="delimiterInput" placeholder="e.g. : or , or |" value=":" />
+                <input type="text" class="mac-input" id="delimiterInput" placeholder="e.g. : or , or |" value=":" aria-label="Delimiter" />
               </div>
               <div class="btn-grid-2">
                 <button class="tool-btn" data-cut="firstL" title="Keep left of first delimiter">Cut @ First (L)</button>
@@ -283,7 +283,7 @@
 
               <div class="field-row">
                 <div class="field-label-row"><span>Prefix / Suffix Text</span></div>
-                <input type="text" class="mac-input" id="affixInput" placeholder="Text to insert on every line..." />
+                <input type="text" class="mac-input" id="affixInput" placeholder="Text to insert on every line..." aria-label="Prefix / suffix text" />
               </div>
               <div class="btn-grid-2">
                 <button class="tool-btn" id="btnInsertStart" type="button">Insert Start</button>
@@ -296,7 +296,7 @@
           <div class="inspector-section" id="secLists">
             <button class="section-toggle" type="button">
               <span>List &amp; Set Operations</span>
-              <svg width="12" height="12"><use href="./img/chevron.svg#chevron"/></svg>
+              <svg width="12" height="12" aria-hidden="true"><use href="./img/chevron.svg#chevron"/></svg>
             </button>
             <div class="section-body">
               <div class="btn-grid-2">
@@ -312,7 +312,7 @@
               <div class="field-row">
                 <div class="field-label-row"><span>Parse Delimited List → Lines</span></div>
                 <div class="list-tools-row">
-                  <input type="text" class="mac-input" id="listSepInput" value="," title="List separator" />
+                  <input type="text" class="mac-input" id="listSepInput" value="," title="List separator" aria-label="List separator" />
                   <button class="tool-btn" id="btnParseList" data-action="parseList" type="button">Split to Lines</button>
                   <button class="tool-btn" id="btnJoinList" data-action="joinList" type="button">Join Lines</button>
                 </div>
@@ -324,7 +324,7 @@
           <div class="inspector-section" id="secFormat">
             <button class="section-toggle" type="button">
               <span>Format, Encode &amp; Clean</span>
-              <svg width="12" height="12"><use href="./img/chevron.svg#chevron"/></svg>
+              <svg width="12" height="12" aria-hidden="true"><use href="./img/chevron.svg#chevron"/></svg>
             </button>
             <div class="section-body">
               <div class="btn-grid-2">
@@ -384,7 +384,7 @@
       </footer>
 
       <!-- Hidden File Input for Open Dialog -->
-      <input type="file" id="hiddenFileInput" accept=".txt,.json,.xml,.html,.sql,.csv,.md,.log,.js,.css,*/*" hidden />
+      <input type="file" id="hiddenFileInput" accept=".txt,.json,.xml,.html,.sql,.csv,.md,.log,.js,.css,*/*" aria-label="Open local file" hidden />
 
       <!-- Fallback save dialog used when the browser lacks a native save picker. -->
       <div class="modal-backdrop" id="saveAsModal" role="dialog" aria-modal="true" aria-labelledby="saveAsTitle">
@@ -417,7 +417,7 @@
       <div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
         <div class="mac-sheet">
           <div class="app-icon-tile">
-            <svg width="28" height="28"><use href="./img/document.svg#document"/></svg>
+            <svg width="28" height="28" aria-hidden="true"><use href="./img/document.svg#document"/></svg>
           </div>
           <div>
             <h2 class="about-title" id="aboutTitle">HTML Text Editor</h2>
@@ -445,3 +445,4 @@
 
 </body>
 </html>
+

@@ -23,8 +23,10 @@
   "license": "MIT",
   "devDependencies": {
     "@playwright/test": "1.66.1",
+    "playwright-core": "^1.66.1",
     "sass": "^2.0.0",
     "terser": "^5.31.6",
+    "v8-to-istanbul": "9.3.0",
     "vkbeautify": "0.99.3"
   }
 }

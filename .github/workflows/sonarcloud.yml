@@ -7,36 +7,40 @@ on:
     types: [opened, synchronize, reopened]
 
 jobs:
-  sonarqube:
-    name: SonarQube
+  build:
+    name: Test + SonarQube
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0  # Shallow clones should be disabled for a better relevancy of analysis
-      
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm exec playwright install --with-deps chromium
+
+      # Playwright validation: collect JS coverage from the running app, then
+      # run the full e2e suite (starts the static server via playwright.config.js).
+      - run: node scripts/collect-coverage.mjs
+
+      - run: pnpm test:e2e
+
+      # Fail-fast: only scan when e2e passed.
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@v9
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
-  playwright-e2e:
-    name: Playwright E2E
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
+      - uses: actions/upload-artifact@v7
+        if: failure()
         with:
-          fetch-depth: 0  # Shallow clones should be disabled for a better relevancy of analysis
-      
-      - uses: pnpm/action-setup@v6
-      
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: pnpm
-      
-      - run: pnpm install --frozen-lockfile
-      
-      - run: pnpm exec playwright install --with-deps chromium
-      
-      - run: pnpm test:e2e
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7

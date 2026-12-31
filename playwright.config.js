@@ -23,7 +23,7 @@ module.exports = defineConfig({
     },
   ],
   webServer: {
-    command: 'node scripts/static-server.mjs 8123',
+    command: 'node tests/static-server.mjs 8123',
     url: 'http://localhost:8123/docs/index.html',
     reuseExistingServer: true,
     timeout: 60000,

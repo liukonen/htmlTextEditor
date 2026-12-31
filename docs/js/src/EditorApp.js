@@ -1152,7 +1152,12 @@
       document.querySelectorAll('[data-action="toggleWrap"]').forEach((button) => {
         button.setAttribute('aria-pressed', String(wrapped));
       });
-      try { localStorage.setItem('hte_word_wrap', String(wrapped)); } catch (_) { /* session-only preference */ }
+      try {
+        localStorage.setItem('hte_word_wrap', String(wrapped));
+      } catch (_) {
+        // Session-only preference: storage unavailable, nothing to recover.
+        void _;
+      }
       notify(wrapped ? 'Soft Word Wrap Enabled' : 'Soft Word Wrap Disabled');
     },
     clearAll() {
@@ -1416,7 +1421,8 @@
 
   // VS Code Extension button
   document.getElementById('btnVSCodeExt')?.addEventListener('click', () => {
-    window.open('https://liukonen.dev/LineWrangler/', '_blank');
+    const win = window.open('https://liukonen.dev/LineWrangler/', '_blank', 'noopener,noreferrer');
+    if (win) win.opener = null;
   });
 
   // File Open & Drag-and-Drop
@@ -1604,6 +1610,8 @@
       applyFont('default');
     }
   } catch (_) {
+    // Fall back to the default font when storage is unavailable.
+    void _;
     applyFont('default');
   }
 

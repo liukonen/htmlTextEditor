@@ -3,11 +3,11 @@
  * so both /docs/index.html and /template.html resolve exactly as they do in
  * production (project-site style: site root, /docs/ sub-path). */
 import { createServer } from 'node:http';
-import { existsSync, statSync, readFileSync } from 'node:fs';
-import { extname } from 'node:path';
+import { statSync, readFileSync } from 'node:fs';
+import { extname, join, resolve, sep } from 'node:path';
 
 const PORT = Number(process.argv[2] ?? process.env.PORT ?? 8931);
-const ROOT = process.cwd();
+const ROOT = resolve(process.cwd());
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -27,20 +27,39 @@ function send(res, status, body, type) {
   res.end(typeof body === 'string' ? body : Buffer.from(body));
 }
 
-const server = createServer((req, res) => {
-  let urlPath = req.url.split('?')[0].split('#')[0];
-  if (urlPath.endsWith('/') || urlPath === '') urlPath += 'index.html';
-  let filePath = ROOT + urlPath;
+function resolveSafePath(urlPath) {
+  // Strip query/hash and decode, then resolve within ROOT only.
+  const decoded = decodeURIComponent(urlPath.split('?')[0].split('#')[0]);
+  const candidate = resolve(ROOT, `.${decoded}`);
+  if (candidate !== ROOT && !candidate.startsWith(ROOT + sep)) return null;
+  return candidate;
+}
 
-  // Serve /docs/... exactly as requested (index.html lives there).
+const server = createServer((req, res) => {
+  let safePath;
   try {
-    const stat = statSync(filePath);
-    if (stat.isDirectory()) filePath += '/index.html';
+    safePath = resolveSafePath(req.url ?? '/');
+  } catch {
+    // Ignore malformed URL encoding and reject the request.
+    send(res, 400, 'Bad request');
+    return;
+  }
+  if (!safePath) {
+    send(res, 403, 'Forbidden');
+    return;
+  }
+
+  try {
+    let filePath = safePath;
+    if (statSync(filePath).isDirectory()) filePath = join(filePath, 'index.html');
     const mime = MIME[extname(filePath).toLowerCase()] || 'application/octet-stream';
     const body = readFileSync(filePath);
     send(res, 200, body, mime);
-  } catch (_) {
-    send(res, 404, `Not found: ${urlPath}`);
+  } catch (error) {
+    if (error?.code !== 'ENOENT') {
+      process.stderr.write(`Static server request error: ${error.message}\n`);
+    }
+    send(res, 404, 'Not found');
   }
 });
 

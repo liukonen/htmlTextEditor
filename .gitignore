@@ -128,3 +128,12 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# Playwright testing artefacts
+playwright-report/
+test-results/
+blob-report/
+
+# Local tooling / editor noise
+server.err
+.DS_Store
