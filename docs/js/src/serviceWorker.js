@@ -1,4 +1,4 @@
-const CACHE_NAME = 'html-text-editor-v2';
+const CACHE_NAME = 'html-text-editor-v3';
 const APP_FILES = [
   './',
   './index.html',
@@ -21,7 +21,12 @@ const APP_FILES = [
   './img/text384.png',
   './img/text512.png',
   './img/text72.png',
-  './img/text96.png'
+  './img/text96.png',
+  './img/clear.svg', './img/chevron.svg', './img/copy.svg',
+  './img/cache.svg', './img/doc-origin-cache.svg', './img/document.svg',
+  './img/info.svg', './img/inspector.svg', './img/moon.svg', './img/plus.svg',
+  './img/speak.svg', './img/sun.svg', './img/upload.svg', './img/vscode-extension.svg',
+  './img/word-wrap.svg', './img/wrap.svg', './img/zoom.svg'
 ];
 
 self.addEventListener('install', (event) => {

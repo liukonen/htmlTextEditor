@@ -15,12 +15,14 @@
     "fonts": "node ./scripts/fetch-fonts.mjs",
     "watch-css": "sass --watch ./docs/css/editor.scss:./docs/css/editor.css --style=expanded",
     "build": "pnpm run build-app && pnpm run build-editor-app && pnpm run build-vk && pnpm run build-worker && pnpm run build-legacy && pnpm run build-css",
-    "build-all": "pnpm run build && pnpm run build-beta"
+    "build-all": "pnpm run build && pnpm run build-beta",
+    "test:e2e": "playwright test"
   },
   "keywords": [],
   "author": "",
   "license": "MIT",
   "devDependencies": {
+    "@playwright/test": "1.66.1",
     "sass": "^2.0.0",
     "terser": "^5.31.6",
     "vkbeautify": "0.99.3"

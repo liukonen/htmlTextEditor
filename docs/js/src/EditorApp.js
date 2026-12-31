@@ -18,6 +18,7 @@
   const saveFileName = document.getElementById('saveFileName');
   const saveFileType = document.getElementById('saveFileType');
   const savedCacheList = document.getElementById('savedCacheList');
+  const desktopStage = document.getElementById('desktopStage');
 
   const statLines = document.getElementById('statLines');
   const statWords = document.getElementById('statWords');
@@ -358,6 +359,7 @@
   }
 
   function renderSavedCacheEntries(entries) {
+    if (!savedCacheList) return;
     savedCacheEntries = new Map(entries.map((entry) => [entry.id, entry]));
     savedCacheList.replaceChildren();
     if (entries.length === 0) {
@@ -405,6 +407,7 @@
   }
 
   async function refreshSavedCacheList() {
+    if (!savedCacheList) return;
     try {
       renderSavedCacheEntries(await readSavedCacheEntries());
     } catch (error) {
@@ -493,7 +496,7 @@
     }
   }
 
-  savedCacheList.addEventListener('click', (event) => {
+  if (savedCacheList) savedCacheList.addEventListener('click', (event) => {
     const loadButton = event.target.closest('[data-cache-load]');
     const deleteButton = event.target.closest('[data-cache-delete]');
     const entry = savedCacheEntries.get(loadButton?.dataset.cacheLoad || deleteButton?.dataset.cacheDelete);
@@ -1403,6 +1406,19 @@
     notify('Reading buffer aloud…');
   });
 
+  // Traffic light window actions (macOS window controls)
+  document.getElementById('btnWindowClear')?.addEventListener('click', () => runAction('clearAll'));
+  document.getElementById('btnWindowWrap')?.addEventListener('click', () => runAction('toggleWrap'));
+  document.getElementById('btnWindowZoom')?.addEventListener('click', () => {
+    const max = desktopStage?.classList.toggle('maximized');
+    notify(max ? 'Full-bleed workspace mode' : 'Desktop window frame mode');
+  });
+
+  // VS Code Extension button
+  document.getElementById('btnVSCodeExt')?.addEventListener('click', () => {
+    window.open('https://liukonen.dev/LineWrangler/', '_blank');
+  });
+
   // File Open & Drag-and-Drop
   function loadFileObject(file) {
     if (!file) return;
@@ -1550,6 +1566,49 @@
   });
   window.addEventListener('pagehide', () => {
     if (pendingDraft) void flushDraftSaves();
+  });
+
+  /* Font preference (default / geist / slop) — persisted to localStorage */
+  const FONT_KEY = 'hte_editor_font';
+  const fontOptions = [
+    { btn: document.getElementById('btnFontDefault'), font: 'default' },
+    { btn: document.getElementById('btnFontGeist'), font: 'geist' },
+    { btn: document.getElementById('btnFontSlop'), font: 'slop' },
+  ];
+
+  function setActiveFontButton(font) {
+    fontOptions.forEach((o) => {
+      if (o.btn) {
+        o.btn.setAttribute('aria-pressed', String(o.font === font));
+      }
+    });
+  }
+
+  function applyFont(font) {
+    if (!editor) return;
+    editor.dataset.editorFont = font;
+    setActiveFontButton(font);
+    try {
+      localStorage.setItem(FONT_KEY, font);
+    } catch (_) {
+      // Session-only preference when storage is unavailable.
+    }
+  }
+
+  // Initialize from saved preference on load
+  try {
+    const saved = localStorage.getItem(FONT_KEY);
+    if (saved && ['default', 'geist', 'slop'].includes(saved)) {
+      applyFont(saved);
+    } else {
+      applyFont('default');
+    }
+  } catch (_) {
+    applyFont('default');
+  }
+
+  fontOptions.forEach((o) => {
+    if (o.btn) o.btn.addEventListener('click', () => applyFont(o.font));
   });
 
   if ('serviceWorker' in navigator) {
