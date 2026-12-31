@@ -1154,9 +1154,8 @@
       });
       try {
         localStorage.setItem('hte_word_wrap', String(wrapped));
-      } catch (_) {
+      } catch {
         // Session-only preference: storage unavailable, nothing to recover.
-        void _;
       }
       notify(wrapped ? 'Soft Word Wrap Enabled' : 'Soft Word Wrap Disabled');
     },
@@ -1609,9 +1608,8 @@
     } else {
       applyFont('default');
     }
-  } catch (_) {
+  } catch {
     // Fall back to the default font when storage is unavailable.
-    void _;
     applyFont('default');
   }
 

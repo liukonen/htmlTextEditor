@@ -18,7 +18,8 @@ const COVERAGE_DIR = resolve(ROOT, 'coverage');
 async function main() {
   // 1. Start the static server
   const serverScript = resolve(__dirname, '..', 'tests', 'static-server.mjs');
-  const server = spawn('node', [serverScript, '8123'], {
+  const nodePath = process.execPath;
+  const server = spawn(nodePath, [serverScript, '8123'], {
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   await new Promise((resolve, reject) => {
@@ -86,7 +87,7 @@ async function main() {
         const lineCounts = new Map();
         for (const [id, loc] of Object.entries(cov.statementMap || {})) {
           const line = loc.start.line;
-          const count = (cov.s && cov.s[id]) || 0;
+          const count = cov.s?.[id] || 0;
           lineCounts.set(line, Math.max(lineCounts.get(line) || 0, count));
         }
         const lines = [...lineCounts.keys()].sort((a, b) => a - b);
@@ -108,7 +109,9 @@ async function main() {
   console.log(`Coverage written to ${lcovPath} (${lcovParts.length} file(s))`);
 }
 
-main().catch((err) => {
+try {
+  await main();
+} catch (err) {
   console.error('Coverage collection failed:', err);
   process.exit(1);
-});
+}
