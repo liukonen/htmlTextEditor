@@ -24,17 +24,15 @@
       <header class="titlebar">
         <!-- Document title -->
         <div class="titlebar-left">
+          <!-- VS Code Extension button -->
+          <a class="mac-btn" id="btnVSCodeExt" href="https://liukonen.dev/LineWrangler/" target="_blank" rel="noopener noreferrer" title="LineWrangler VS Code Extension" aria-label="LineWrangler VS Code Extension">
+            <svg width="14" height="14" aria-hidden="true"><use href="./img/vscode-extension.svg#vscode-extension"/></svg>
+            VS Code Extension
+          </a>
           <div class="doc-badge">
             <span class="doc-origin-icon" id="docOriginIcon" data-origin="untitled" data-slot="" aria-hidden="true">
-              <svg class="doc-origin-file" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-              <polyline points="14 2 14 8 20 8"/>
-              <line x1="8" y1="13" x2="16" y2="13"/>
-              <line x1="8" y1="17" x2="13" y2="17"/>
-              </svg>
-              <svg class="doc-origin-cache" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
-              </svg>
+              <svg class="doc-origin-file" width="16" height="16" aria-hidden="true"><use href="./img/document.svg#document"/></svg>
+              <svg class="doc-origin-cache" width="16" height="16" aria-hidden="true"><use href="./img/doc-origin-cache.svg#doc-origin-cache"/></svg>
               <span class="doc-origin-slot"></span>
             </span>
             <span id="docTitle">Untitled.txt</span>
@@ -48,7 +46,7 @@
             <!-- File Menu -->
             <div class="dropdown-wrapper">
               <button class="menu-trigger" data-menu="menuFile" aria-expanded="false">
-                File <svg class="chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3"/></svg>
+                File <svg class="chevron" aria-hidden="true"><use href="./img/chevron.svg#chevron"/></svg>
               </button>
               <div class="mac-menu" id="menuFile" role="menu">
                 <button class="mac-menu-item" data-action="newDoc"><span>New Empty Buffer</span><span class="shortcut">Ctrl+N</span></button>
@@ -61,7 +59,7 @@
             <!-- Edit Menu -->
             <div class="dropdown-wrapper">
               <button class="menu-trigger" data-menu="menuEdit" aria-expanded="false">
-                Edit <svg class="chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3"/></svg>
+                Edit <svg class="chevron" aria-hidden="true"><use href="./img/chevron.svg#chevron"/></svg>
               </button>
               <div class="mac-menu" id="menuEdit" role="menu">
                 <button class="mac-menu-item" data-action="undo"><span>Undo</span><span class="shortcut">Ctrl+Z</span></button>
@@ -78,7 +76,7 @@
             <!-- Format & Encode Menu -->
             <div class="dropdown-wrapper">
               <button class="menu-trigger" data-menu="menuFormat" aria-expanded="false">
-                Format <svg class="chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3"/></svg>
+                Format <svg class="chevron" aria-hidden="true"><use href="./img/chevron.svg#chevron"/></svg>
               </button>
               <div class="mac-menu" id="menuFormat" role="menu">
                 <div class="mac-menu-header">Pretty Print & Minify</div>
@@ -103,7 +101,7 @@
             <!-- Transform & Lists Menu -->
             <div class="dropdown-wrapper">
               <button class="menu-trigger" data-menu="menuTransform" aria-expanded="false">
-                Transform <svg class="chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3"/></svg>
+                Transform <svg class="chevron" aria-hidden="true"><use href="./img/chevron.svg#chevron"/></svg>
               </button>
               <div class="mac-menu" id="menuTransform" role="menu">
                 <div class="mac-menu-header">Case & Whitespace</div>
@@ -129,21 +127,17 @@
           </nav>
 
           <!-- Quick Toolbar Actions -->
-          <button class="mac-btn icon-only hide-mobile" id="btnQuickCopy" title="Copy All to Clipboard" aria-label="Copy all text to clipboard">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-            </svg>
+          <button class="mac-btn" data-icon id="btnQuickCopy" title="Copy All to Clipboard" aria-label="Copy all text to clipboard">
+            <svg width="14" height="14" aria-hidden="true"><use href="./img/copy.svg#copy"/></svg>
           </button>
 
           <button class="mac-btn" id="btnWordWrap" data-action="toggleWrap" title="Toggle word wrap" aria-label="Toggle word wrap" aria-pressed="false">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10a3 3 0 0 1 0 6h-2m2-3-3 3 3 3"/><path d="M4 18h3"/></svg>
-            <span class="hide-mobile">Wrap</span>
+            <svg width="14" height="14" aria-hidden="true"><use href="./img/word-wrap.svg#word-wrap"/></svg>
+            <span>Wrap</span>
           </button>
 
-          <button class="mac-btn icon-only hide-mobile" id="btnSpeak" title="Speak Text (Text-to-Speech)" aria-label="Speak text aloud">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
-            </svg>
+          <button class="mac-btn" data-icon id="btnSpeak" title="Speak Text (Text-to-Speech)" aria-label="Speak text aloud" aria-pressed="false">
+            <svg width="14" height="14" aria-hidden="true"><use href="./img/speak.svg#speak"/></svg>
           </button>
         </div>
 
@@ -152,16 +146,14 @@
             <!-- Saved Documents Cache -->
             <div class="dropdown-wrapper">
             <button class="mac-btn" data-menu="menuCache" aria-expanded="false" title="Open saved documents" aria-label="Open saved documents">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
-              </svg>
-              <span class="hide-mobile">Cache</span>
+              <svg width="13" height="13" aria-hidden="true"><use href="./img/cache.svg#cache"/></svg>
+              <span>Cache</span>
             </button>
-            <div class="mac-menu align-right cache-menu" id="menuCache" role="menu" aria-label="Saved documents">
+            <div class="mac-menu" id="menuCache" role="menu" aria-label="Saved documents">
               <div class="cache-menu-heading">
                 <span>Saved Documents</span>
                 <button class="cache-save-button" id="btnSaveToCache" type="button" aria-label="Save current document to cache">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                  <svg width="13" height="13" aria-hidden="true"><use href="./img/plus.svg#plus"/></svg>
                   <span>Save Current</span>
                 </button>
               </div>
@@ -172,30 +164,40 @@
           </div>
 
           <!-- Light / Dark Mode Segmented Toggle -->
-          <div class="theme-switch" role="group" aria-label="Appearance Mode">
-            <button class="theme-opt active" id="btnThemeLight" title="Light Mode" aria-label="Use light appearance">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-              <span class="hide-mobile">Light</span>
+          <div class="theme-switch" aria-label="Appearance Mode">
+            <button class="theme-opt" id="btnThemeLight" title="Light Mode" aria-label="Use light appearance" aria-pressed="true">
+              <svg width="12" height="12" aria-hidden="true"><use href="./img/sun.svg#sun"/></svg>
+              <span>Light</span>
             </button>
-            <button class="theme-opt" id="btnThemeDark" title="Dark Mode" aria-label="Use dark appearance">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-              <span class="hide-mobile">Dark</span>
+            <button class="theme-opt" id="btnThemeDark" title="Dark Mode" aria-label="Use dark appearance" aria-pressed="false">
+              <svg width="12" height="12" aria-hidden="true"><use href="./img/moon.svg#moon"/></svg>
+              <span>Dark</span>
+            </button>
+          </div>
+
+          <!-- Editor Font Segmented Toggle -->
+          <span class="font-switch-label">Font:</span>
+          <div class="font-switch" aria-label="Editor Font">
+            <button class="font-opt" data-font="default" id="btnFontDefault" title="Default Font (Cascadia Mono)" aria-pressed="true">
+              <span class="font-opt-label">Default</span>
+            </button>
+            <button class="font-opt" data-font="geist" id="btnFontGeist" title="Syntax highlighting font (Geist Mono Highlight)" aria-pressed="false">
+              <span class="font-opt-label">Syntax</span>
+            </button>
+            <button class="font-opt" data-font="slop" id="btnFontSlop" title="AI slop detecting font (Slop Sans)" aria-pressed="false">
+              <span class="font-opt-label">Slop</span>
             </button>
           </div>
 
           <!-- Toggle Inspector Sidebar -->
-          <button class="mac-btn active" id="btnToggleInspector" title="Toggle Inspector Sidebar (Ctrl+\)" aria-label="Toggle inspector sidebar" aria-pressed="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="15" y1="3" x2="15" y2="21"/>
-            </svg>
-            <span class="hide-mobile">Inspector</span>
+          <button class="mac-btn" id="btnToggleInspector" title="Toggle Inspector Sidebar (Ctrl+\)" aria-label="Toggle inspector sidebar" aria-pressed="true">
+            <svg width="14" height="14" aria-hidden="true"><use href="./img/inspector.svg#inspector"/></svg>
+            <span>Inspector</span>
           </button>
 
           <!-- About Button -->
-          <button class="mac-btn icon-only" id="btnAbout" title="About & Keyboard Shortcuts" aria-label="About and keyboard shortcuts">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
-            </svg>
+          <button class="mac-btn" data-icon id="btnAbout" title="About & Keyboard Shortcuts" aria-label="About and keyboard shortcuts">
+            <svg width="14" height="14" aria-hidden="true"><use href="./img/info.svg#info"/></svg>
           </button>
         </div>
       </header>
@@ -220,9 +222,7 @@
 
           <!-- Drag and drop file overlay -->
           <div class="drop-overlay" id="dropOverlay">
-            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
-            </svg>
+            <svg width="34" height="34" aria-hidden="true"><use href="./img/upload.svg#upload"/></svg>
             <span>Drop file to open in editor</span>
           </div>
         </section>
@@ -238,7 +238,7 @@
           <div class="inspector-section" id="secFind">
             <button class="section-toggle" type="button">
               <span>Find &amp; Replace</span>
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3"/></svg>
+              <svg width="12" height="12" aria-hidden="true"><use href="./img/chevron.svg#chevron"/></svg>
             </button>
             <div class="section-body">
               <div class="field-row">
@@ -246,11 +246,11 @@
                   <span>Find</span>
                   <span class="match-counter" id="matchCounter">0 matches</span>
                 </div>
-                <input type="text" class="mac-input" id="findInput" placeholder="Search text or regex..." />
+                <input type="text" class="mac-input" id="findInput" placeholder="Search text or regex..." aria-label="Find" />
               </div>
               <div class="field-row">
                 <div class="field-label-row"><span>Replace with</span></div>
-                <input type="text" class="mac-input" id="replaceInput" placeholder="Replacement (supports \n, \t)..." />
+                <input type="text" class="mac-input" id="replaceInput" placeholder="Replacement (supports \n, \t)..." aria-label="Replace with" />
               </div>
               <div class="checkbox-row">
                 <label><input type="checkbox" id="chkCaseSensitive" /> Match Case</label>
@@ -258,7 +258,7 @@
               </div>
               <div class="btn-grid-2">
                 <button class="tool-btn" id="btnFindNext" type="button">Select Next</button>
-                <button class="tool-btn accent" id="btnReplaceAll" type="button">Replace All</button>
+                <button class="tool-btn" data-accent id="btnReplaceAll" type="button">Replace All</button>
               </div>
             </div>
           </div>
@@ -267,12 +267,12 @@
           <div class="inspector-section" id="secSlice">
             <button class="section-toggle" type="button">
               <span>Line Slice &amp; Affix</span>
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3"/></svg>
+              <svg width="12" height="12" aria-hidden="true"><use href="./img/chevron.svg#chevron"/></svg>
             </button>
             <div class="section-body">
               <div class="field-row">
                 <div class="field-label-row"><span>Cut at Delimiter (Per Line)</span></div>
-                <input type="text" class="mac-input" id="delimiterInput" placeholder="e.g. : or , or |" value=":" />
+                <input type="text" class="mac-input" id="delimiterInput" placeholder="e.g. : or , or |" value=":" aria-label="Delimiter" />
               </div>
               <div class="btn-grid-2">
                 <button class="tool-btn" data-cut="firstL" title="Keep left of first delimiter">Cut @ First (L)</button>
@@ -281,9 +281,9 @@
                 <button class="tool-btn" data-cut="lastR" title="Keep right of last delimiter">Cut @ Last (R)</button>
               </div>
 
-              <div class="field-row field-row-spaced">
+              <div class="field-row">
                 <div class="field-label-row"><span>Prefix / Suffix Text</span></div>
-                <input type="text" class="mac-input" id="affixInput" placeholder="Text to insert on every line..." />
+                <input type="text" class="mac-input" id="affixInput" placeholder="Text to insert on every line..." aria-label="Prefix / suffix text" />
               </div>
               <div class="btn-grid-2">
                 <button class="tool-btn" id="btnInsertStart" type="button">Insert Start</button>
@@ -296,7 +296,7 @@
           <div class="inspector-section" id="secLists">
             <button class="section-toggle" type="button">
               <span>List &amp; Set Operations</span>
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3"/></svg>
+              <svg width="12" height="12" aria-hidden="true"><use href="./img/chevron.svg#chevron"/></svg>
             </button>
             <div class="section-body">
               <div class="btn-grid-2">
@@ -305,14 +305,14 @@
                 <button class="tool-btn" data-action="sortAsc">Sort A → Z</button>
                 <button class="tool-btn" data-action="sortDesc">Sort Z → A</button>
               </div>
-              <div class="btn-grid-2 tool-grid-spaced">
+              <div class="btn-grid-2">
                 <button class="tool-btn" data-action="distinctItemsFromLists">Distinct Items (2 Lists)</button>
                 <button class="tool-btn" data-action="getMatchingItemsFromLists">Matching Items (2 Lists)</button>
               </div>
-              <div class="field-row tool-grid-spaced">
+              <div class="field-row">
                 <div class="field-label-row"><span>Parse Delimited List → Lines</span></div>
                 <div class="list-tools-row">
-                  <input type="text" class="mac-input list-separator" id="listSepInput" value="," title="List separator" />
+                  <input type="text" class="mac-input" id="listSepInput" value="," title="List separator" aria-label="List separator" />
                   <button class="tool-btn" id="btnParseList" data-action="parseList" type="button">Split to Lines</button>
                   <button class="tool-btn" id="btnJoinList" data-action="joinList" type="button">Join Lines</button>
                 </div>
@@ -324,7 +324,7 @@
           <div class="inspector-section" id="secFormat">
             <button class="section-toggle" type="button">
               <span>Format, Encode &amp; Clean</span>
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4.5l3 3 3-3"/></svg>
+              <svg width="12" height="12" aria-hidden="true"><use href="./img/chevron.svg#chevron"/></svg>
             </button>
             <div class="section-body">
               <div class="btn-grid-2">
@@ -339,18 +339,18 @@
                 <button class="tool-btn" data-action="minifyCss">Minify CSS</button>
                 <button class="tool-btn" data-action="singleLine">Single Line</button>
               </div>
-              <div class="btn-grid-2 tool-grid-spaced">
+              <div class="btn-grid-2">
                 <button class="tool-btn" data-action="b64Encode" title="Encode text as Base64">Base64 Enc</button>
                 <button class="tool-btn" data-action="b64Decode" title="Decode Base64 text">Base64 Dec</button>
                 <button class="tool-btn" data-action="urlEncode" title="Percent-encode the text for use in a URL">URL Encode</button>
                 <button class="tool-btn" data-action="urlDecode" title="Decode URL percent-encoding">URL Decode</button>
               </div>
-              <div class="btn-grid-3 tool-grid-spaced">
+              <div class="btn-grid-3">
                 <button class="tool-btn" data-action="toUpper" title="Convert all text to uppercase">UPPER</button>
                 <button class="tool-btn" data-action="toLower" title="Convert all text to lowercase">lower</button>
                 <button class="tool-btn" data-action="trimLines" title="Trim leading and trailing whitespace on every line">Trim</button>
               </div>
-              <div class="btn-grid-3 tool-grid-spaced">
+              <div class="btn-grid-3">
                 <button class="tool-btn" data-action="trimStartLines">Trim Start</button>
                 <button class="tool-btn" data-action="trimEndLines">Trim End</button>
                 <button class="tool-btn" data-action="dupicateLines" title="Duplicate the contents of every line">Duplicate</button>
@@ -368,7 +368,7 @@
           <span class="stat-pill">Lines: <strong id="statLines">1</strong></span>
           <span class="stat-pill">Words: <strong id="statWords">0</strong></span>
           <span class="stat-pill">Chars: <strong id="statChars">0</strong></span>
-          <span class="stat-pill selection-stat hide-mobile" id="statSelWrap">Sel: <strong id="statSel">0</strong></span>
+          <span class="selection-stat" id="statSelWrap">Sel: <strong id="statSel">0</strong></span>
           <span class="draft-save-state" id="draftSaveState" role="status" aria-live="polite">Loading draft…</span>
           <span class="status-toast" id="statusToast">Ready</span>
         </div>
@@ -378,17 +378,17 @@
             <button class="status-mini-btn" data-action="copyAll" title="Copy all text to clipboard" aria-label="Copy all text to clipboard">Copy</button>
             <button class="status-mini-btn" data-action="saveAs" title="Save with a file name and format" aria-label="Save as">Save As</button>
           </div>
-          <span class="encoding-label hide-mobile">UTF-8 · LF</span>
+          <span class="encoding-label">UTF-8 · LF</span>
           <a class="status-mini-btn" href="./original.html" title="Open the original version">Original</a>
         </div>
       </footer>
 
       <!-- Hidden File Input for Open Dialog -->
-      <input type="file" id="hiddenFileInput" accept=".txt,.json,.xml,.html,.sql,.csv,.md,.log,.js,.css,*/*" hidden />
+      <input type="file" id="hiddenFileInput" accept=".txt,.json,.xml,.html,.sql,.csv,.md,.log,.js,.css,*/*" aria-label="Open local file" hidden />
 
       <!-- Fallback save dialog used when the browser lacks a native save picker. -->
       <div class="modal-backdrop" id="saveAsModal" role="dialog" aria-modal="true" aria-labelledby="saveAsTitle">
-        <div class="mac-sheet save-as-sheet">
+        <div class="mac-sheet">
           <h2 class="about-title" id="saveAsTitle">Save As</h2>
           <label class="save-field-label" for="saveFileName">File name</label>
           <input class="mac-input" id="saveFileName" type="text" autocomplete="off" />
@@ -406,7 +406,7 @@
           </select>
           <div class="save-dialog-actions">
             <button class="tool-btn" id="btnCancelSaveAs" type="button">Cancel</button>
-            <button class="tool-btn accent" id="btnConfirmSaveAs" type="button">Save</button>
+            <button class="tool-btn" data-accent id="btnConfirmSaveAs" type="button">Save</button>
           </div>
         </div>
       </div>
@@ -417,12 +417,7 @@
       <div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
         <div class="mac-sheet">
           <div class="app-icon-tile">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-              <polyline points="14 2 14 8 20 8"/>
-              <line x1="8" y1="13" x2="16" y2="13"/>
-              <line x1="8" y1="17" x2="13" y2="17"/>
-            </svg>
+            <svg width="28" height="28" aria-hidden="true"><use href="./img/document.svg#document"/></svg>
           </div>
           <div>
             <h2 class="about-title" id="aboutTitle">HTML Text Editor</h2>
@@ -438,7 +433,7 @@
             <div class="shortcut-row"><span>Format XML</span><span class="kbd">Ctrl+Alt+X</span></div>
             <div class="shortcut-row"><span>Toggle Inspector Sidebar</span><span class="kbd">Ctrl+\</span></div>
           </div>
-          <button class="mac-btn primary about-close" id="btnCloseAbout">Done</button>
+          <button class="mac-btn" id="btnCloseAbout">Done</button>
         </div>
       </div>
 
@@ -447,5 +442,7 @@
 
   <script src="./js/vkbeautify.min.js" defer></script>
   <script src="./js/editor-app.min.js" defer></script>
+
 </body>
 </html>
+

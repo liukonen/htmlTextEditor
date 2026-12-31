@@ -18,6 +18,7 @@
   const saveFileName = document.getElementById('saveFileName');
   const saveFileType = document.getElementById('saveFileType');
   const savedCacheList = document.getElementById('savedCacheList');
+  const desktopStage = document.getElementById('desktopStage');
 
   const statLines = document.getElementById('statLines');
   const statWords = document.getElementById('statWords');
@@ -358,6 +359,7 @@
   }
 
   function renderSavedCacheEntries(entries) {
+    if (!savedCacheList) return;
     savedCacheEntries = new Map(entries.map((entry) => [entry.id, entry]));
     savedCacheList.replaceChildren();
     if (entries.length === 0) {
@@ -405,6 +407,7 @@
   }
 
   async function refreshSavedCacheList() {
+    if (!savedCacheList) return;
     try {
       renderSavedCacheEntries(await readSavedCacheEntries());
     } catch (error) {
@@ -493,7 +496,7 @@
     }
   }
 
-  savedCacheList.addEventListener('click', (event) => {
+  if (savedCacheList) savedCacheList.addEventListener('click', (event) => {
     const loadButton = event.target.closest('[data-cache-load]');
     const deleteButton = event.target.closest('[data-cache-delete]');
     const entry = savedCacheEntries.get(loadButton?.dataset.cacheLoad || deleteButton?.dataset.cacheDelete);
@@ -660,8 +663,8 @@
     } catch (_) {
       // Keep the selected theme for this session when storage is unavailable.
     }
-    btnThemeLight.classList.toggle('active', theme === 'light');
-    btnThemeDark.classList.toggle('active', theme === 'dark');
+    btnThemeLight.setAttribute('aria-pressed', String(theme === 'light'));
+    btnThemeDark.setAttribute('aria-pressed', String(theme === 'dark'));
     metaThemeColor.setAttribute('content', theme === 'dark' ? '#28282a' : '#f5f5f7');
   }
 
@@ -1149,7 +1152,11 @@
       document.querySelectorAll('[data-action="toggleWrap"]').forEach((button) => {
         button.setAttribute('aria-pressed', String(wrapped));
       });
-      try { localStorage.setItem('hte_word_wrap', String(wrapped)); } catch (_) { /* session-only preference */ }
+      try {
+        localStorage.setItem('hte_word_wrap', String(wrapped));
+      } catch {
+        // Session-only preference: storage unavailable, nothing to recover.
+      }
       notify(wrapped ? 'Soft Word Wrap Enabled' : 'Soft Word Wrap Disabled');
     },
     clearAll() {
@@ -1365,7 +1372,6 @@
   // Toggle Inspector Sidebar
   function toggleInspector() {
     const collapsed = inspectorSidebar.classList.toggle('collapsed');
-    btnToggleInspector.classList.toggle('active', !collapsed);
     btnToggleInspector.setAttribute('aria-pressed', String(!collapsed));
   }
 
@@ -1383,7 +1389,7 @@
     if (isSpeaking) {
       window.speechSynthesis.cancel();
       isSpeaking = false;
-      btnSpeak.classList.remove('active');
+      btnSpeak.setAttribute('aria-pressed', 'false');
       notify('Stopped speaking');
       return;
     }
@@ -1396,12 +1402,26 @@
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.onend = () => {
       isSpeaking = false;
-      btnSpeak.classList.remove('active');
+      btnSpeak.setAttribute('aria-pressed', 'false');
     };
     isSpeaking = true;
-    btnSpeak.classList.add('active');
+    btnSpeak.setAttribute('aria-pressed', 'true');
     window.speechSynthesis.speak(utterance);
     notify('Reading buffer aloud…');
+  });
+
+  // Traffic light window actions (macOS window controls)
+  document.getElementById('btnWindowClear')?.addEventListener('click', () => runAction('clearAll'));
+  document.getElementById('btnWindowWrap')?.addEventListener('click', () => runAction('toggleWrap'));
+  document.getElementById('btnWindowZoom')?.addEventListener('click', () => {
+    const max = desktopStage?.classList.toggle('maximized');
+    notify(max ? 'Full-bleed workspace mode' : 'Desktop window frame mode');
+  });
+
+  // VS Code Extension button
+  document.getElementById('btnVSCodeExt')?.addEventListener('click', () => {
+    const win = window.open('https://liukonen.dev/LineWrangler/', '_blank', 'noopener,noreferrer');
+    if (win) win.opener = null;
   });
 
   // File Open & Drag-and-Drop
@@ -1551,6 +1571,50 @@
   });
   window.addEventListener('pagehide', () => {
     if (pendingDraft) void flushDraftSaves();
+  });
+
+  /* Font preference (default / geist / slop) — persisted to localStorage */
+  const FONT_KEY = 'hte_editor_font';
+  const fontOptions = [
+    { btn: document.getElementById('btnFontDefault'), font: 'default' },
+    { btn: document.getElementById('btnFontGeist'), font: 'geist' },
+    { btn: document.getElementById('btnFontSlop'), font: 'slop' },
+  ];
+
+  function setActiveFontButton(font) {
+    fontOptions.forEach((o) => {
+      if (o.btn) {
+        o.btn.setAttribute('aria-pressed', String(o.font === font));
+      }
+    });
+  }
+
+  function applyFont(font) {
+    if (!editor) return;
+    editor.dataset.editorFont = font;
+    setActiveFontButton(font);
+    try {
+      localStorage.setItem(FONT_KEY, font);
+    } catch (_) {
+      // Session-only preference when storage is unavailable.
+    }
+  }
+
+  // Initialize from saved preference on load
+  try {
+    const saved = localStorage.getItem(FONT_KEY);
+    if (saved && ['default', 'geist', 'slop'].includes(saved)) {
+      applyFont(saved);
+    } else {
+      applyFont('default');
+    }
+  } catch {
+    // Fall back to the default font when storage is unavailable.
+    applyFont('default');
+  }
+
+  fontOptions.forEach((o) => {
+    if (o.btn) o.btn.addEventListener('click', () => applyFont(o.font));
   });
 
   if ('serviceWorker' in navigator) {
